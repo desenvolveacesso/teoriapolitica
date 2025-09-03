@@ -1,0 +1,1475 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ciência Política - Comando e Obediência</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --color-primary: #1a237e; /* Azul escuro */
+            --color-secondary: #b71c1c; /* Vermelho escuro */
+            --color-accent: #ffd700; /* Dourado */
+            --color-background: #f5f5f5; /* Cinza claro */
+            --color-text: #212121; /* Quase preto */
+            --color-light: #ffffff; /* Branco */
+            --color-correct: #4caf50; /* Verde */
+            --color-incorrect: #f44336; /* Vermelho */
+            --color-success: #388e3c; /* Verde escuro */
+            --color-warning: #f57c00; /* Laranja */
+            --color-info: #0288d1; /* Azul info */
+            --font-serif: 'Georgia', serif;
+            --font-sans: 'Arial', sans-serif;
+            --transition: all 0.3s ease;
+            --border-radius: 8px;
+            --box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background-color: var(--color-background);
+            color: var(--color-text);
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--color-primary) 0%, #283593 100%);
+            color: var(--color-light);
+            padding: 1.5rem 0;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,0 L100,0 L100,100 Z" fill="rgba(255,255,255,0.05)"/></svg>');
+            background-size: cover;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: var(--font-serif);
+            margin-bottom: 1rem;
+            color: var(--color-primary);
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            position: relative;
+            display: inline-block;
+            padding-bottom: 0.5rem;
+        }
+
+        h1::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--color-accent);
+            border-radius: 2px;
+        }
+
+        h2 {
+            font-size: 2rem;
+            border-bottom: 2px solid var(--color-accent);
+            padding-bottom: 0.5rem;
+            margin-top: 1.5rem;
+        }
+
+        h3 {
+            font-size: 1.5rem;
+            color: var(--color-secondary);
+        }
+
+        p {
+            margin-bottom: 1rem;
+            line-height: 1.7;
+        }
+
+        .tab-container {
+            margin-top: 2rem;
+        }
+
+        .tab-buttons {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 1.5rem;
+            gap: 5px;
+        }
+
+        .tab-btn {
+            padding: 12px 20px;
+            background-color: var(--color-primary);
+            color: var(--color-light);
+            border: none;
+            cursor: pointer;
+            border-radius: var(--border-radius);
+            transition: var(--transition);
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .tab-btn:hover {
+            background-color: #283593;
+            transform: translateY(-2px);
+        }
+
+        .tab-btn.active {
+            background-color: var(--color-secondary);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+
+        .tab-content {
+            display: none;
+            padding: 25px;
+            background-color: var(--color-light);
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .summary-section, .questions-section, .cards-section, .review-section {
+            margin-bottom: 2rem;
+        }
+
+        .card {
+            background-color: var(--color-light);
+            border-left: 5px solid var(--color-primary);
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: var(--box-shadow);
+            border-radius: var(--border-radius);
+            transition: var(--transition);
+        }
+
+        .card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+        }
+
+        .card h4 {
+            margin-bottom: 10px;
+            color: var(--color-primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .card h4 i {
+            color: var(--color-secondary);
+        }
+
+        .card p {
+            margin-bottom: 0.8rem;
+        }
+
+        .question {
+            margin-bottom: 25px;
+            padding: 20px;
+            background-color: var(--color-light);
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            transition: var(--transition);
+        }
+
+        .question:hover {
+            box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+        }
+
+        .options {
+            margin-top: 15px;
+        }
+
+        .options label {
+            display: block;
+            margin-bottom: 12px;
+            padding: 12px 15px 12px 45px;
+            position: relative;
+            cursor: pointer;
+            border-radius: var(--border-radius);
+            transition: var(--transition);
+            border: 1px solid #e0e0e0;
+        }
+
+        .options label:hover {
+            background-color: #f5f5f5;
+            border-color: #c5c5c5;
+        }
+
+        .options input {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 18px;
+            height: 18px;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .flip-card {
+            perspective: 1000px;
+            height: 180px;
+        }
+
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+            cursor: pointer;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+        }
+
+        .flip-card.flipped .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            border-radius: var(--border-radius);
+            flex-direction: column;
+        }
+
+        .flip-card-front {
+            background: linear-gradient(135deg, var(--color-primary) 0%, #283593 100%);
+            color: var(--color-light);
+        }
+
+        .flip-card-back {
+            background: linear-gradient(135deg, var(--color-secondary) 0%, #d32f2f 100%);
+            color: var(--color-light);
+            transform: rotateY(180deg);
+        }
+
+        .flip-card-front::after {
+            content: "Clique para ver a resposta";
+            font-size: 0.8rem;
+            opacity: 0.8;
+            position: absolute;
+            bottom: 10px;
+            width: 100%;
+            text-align: center;
+        }
+
+        footer {
+            text-align: center;
+            padding: 1.5rem 0;
+            margin-top: 3rem;
+            background: linear-gradient(135deg, var(--color-primary) 0%, #283593 100%);
+            color: var(--color-light);
+        }
+
+        #result-btn {
+            display: none;
+            margin: 25px auto;
+            padding: 12px 30px;
+            background-color: var(--color-success);
+            color: white;
+            border: none;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            font-size: 1.1rem;
+            font-weight: bold;
+            transition: var(--transition);
+            box-shadow: var(--box-shadow);
+        }
+
+        #result-btn:hover {
+            background-color: #2e7d32;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+        }
+
+        .result-container {
+            display: none;
+            margin-top: 25px;
+            padding: 25px;
+            background-color: var(--color-light);
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            animation: fadeIn 0.5s ease;
+        }
+
+        .score {
+            font-size: 1.5rem;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 25px;
+            padding: 15px;
+            border-radius: var(--border-radius);
+        }
+
+        .score.good {
+            background-color: rgba(76, 175, 80, 0.15);
+            color: var(--color-success);
+        }
+
+        .score.medium {
+            background-color: rgba(255, 193, 7, 0.15);
+            color: var(--color-warning);
+        }
+
+        .score.low {
+            background-color: rgba(244, 67, 54, 0.15);
+            color: var(--color-incorrect);
+        }
+
+        .correct {
+            color: var(--color-success);
+        }
+
+        .incorrect {
+            color: var(--color-incorrect);
+        }
+
+        .feedback-item {
+            margin-bottom: 18px;
+            padding: 15px;
+            border-left: 4px solid var(--color-incorrect);
+            background-color: rgba(244, 67, 54, 0.08);
+            border-radius: var(--border-radius);
+        }
+
+        .feedback-item.correct {
+            border-left-color: var(--color-success);
+            background-color: rgba(76, 175, 80, 0.08);
+        }
+
+        .review-card {
+            background-color: var(--color-light);
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: var(--box-shadow);
+            border-radius: var(--border-radius);
+            border-top: 5px solid var(--color-info);
+        }
+
+        .review-card h3 {
+            color: var(--color-info);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .highlight {
+            background-color: rgba(255, 215, 0, 0.2);
+            padding: 2px 5px;
+            border-radius: 3px;
+            font-weight: 600;
+        }
+
+        .key-points {
+            margin: 20px 0;
+            padding-left: 20px;
+        }
+
+        .key-points li {
+            margin-bottom: 10px;
+            line-height: 1.6;
+        }
+
+        .conclusion {
+            background-color: rgba(2, 136, 209, 0.1);
+            padding: 20px;
+            border-radius: var(--border-radius);
+            margin-top: 25px;
+            border-left: 4px solid var(--color-info);
+        }
+
+        .progress-container {
+            width: 100%;
+            background-color: #e0e0e0;
+            border-radius: 20px;
+            margin: 15px 0;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 10px;
+            background-color: var(--color-success);
+            border-radius: 20px;
+            transition: width 0.5s ease;
+        }
+
+        .progress-text {
+            text-align: center;
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 5px;
+        }
+
+        @media (max-width: 768px) {
+            .tab-buttons {
+                flex-direction: column;
+                width: 100%;
+            }
+            
+            .tab-btn {
+                width: 100%;
+                margin-bottom: 5px;
+                justify-content: center;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            h2 {
+                font-size: 1.5rem;
+            }
+            
+            .cards-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .options label {
+                padding: 10px 10px 10px 35px;
+            }
+            
+            .container {
+                width: 95%;
+                padding: 15px;
+            }
+            
+            .tab-content {
+                padding: 15px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            h2 {
+                font-size: 1.3rem;
+            }
+            
+            h3 {
+                font-size: 1.2rem;
+            }
+            
+            .card, .question, .review-card {
+                padding: 15px;
+            }
+            
+            .flip-card {
+                height: 160px;
+            }
+        }
+
+        /* Acessibilidade */
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        /* Foco visível para acessibilidade */
+        button:focus, input:focus {
+            outline: 2px solid var(--color-accent);
+            outline-offset: 2px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Ciência Política - Comando e Obediência</h1>
+            <p>Capítulo 7 - Adriano Gianturco</p>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="tab-container">
+            <div class="tab-buttons">
+                <button class="tab-btn active" onclick="openTab('resumo')"><i class="fas fa-book"></i> Resumo Comentado</button>
+                <button class="tab-btn" onclick="openTab('questoes')"><i class="fas fa-question-circle"></i> Questões Multipla Escolha</button>
+                <button class="tab-btn" onclick="openTab('cards')"><i class="fas fa-clone"></i> Cards de Perguntas</button>
+                <button class="tab-btn" onclick="openTab('resenha')"><i class="fas fa-pen-alt"></i> Resenha Crítica</button>
+            </div>
+
+            <div id="resumo" class="tab-content active">
+                <div class="summary-section">
+                    <h2>Resumo Comentado do Capítulo 7</h2>
+                    
+                    <div class="card">
+                        <h3><i class="fas fa-flask"></i> O Mistério da Obediência: Três Experimentos</h3>
+                        <p>O capítulo inicia com a análise de três experimentos clássicos sobre obediência à autoridade:</p>
+                        <p><strong>1. Experimento de Milgram (1963):</strong> Demonstrou que pessoas comuns estão dispostas a infligir dor a outros quando ordenadas por uma figura de autoridade. Cerca de 60% dos participantes administraram o que acreditavam ser choques elétricos fatais, mostrando a potência da obediência à autoridade.</p>
+                        <p><strong>2. Experimento da Terceira Onda (1967):</strong> Mostrou como rapidamente se pode estabelecer um regime autoritário em microcosmo, com alunos aderindo a regras rígidas e delatando uns aos outros, ilustrando a facilidade com que pessoas adotam comportamentos de grupo autoritários.</p>
+                        <p><strong>3. Experimento de Stanford (1971):</strong> Revelou como indivíduos internalizam rapidamente papéis de poder (guardas) e submissão (prisioneiros), resultando in abusos de autoridade e conformidade, mesmo em uma situação simulada.</p>
+                        <p>Estes experimentos evidenciam que a obediência não é apenas uma resposta individual, mas um fenômeno social complexo, influenciado pela estrutura de autoridade e dinâmicas grupais.</p>
+                    </div>
+
+                    <div class="card">
+                        <h3><i class="fas fa-crown"></i> Comando e Liderança Política</h3>
+                        <p>Rothbard e Miglio oferecem insights sobre a manutenção do domínio político. Rothbard destaca que, além da força, o governo precisa do apoio da maioria, seja ativo ou passivo. A criação de interesses economicamente privilegiados e uma ideologia legitimadora são cruciais.</p>
+                        <p>Miglio categoriza os atores políticos em três grupos:</p>
+                        <p><strong>1. Líder político:</strong> Figura decisiva que polariza a polity, define inimigos e mobiliza recursos.</p>
+                        <p><strong>2. Ajudantes/seguidores ativos:</strong> Recebem "proteção ativa" específica em troca de apoio leal (exemplo: imunidades, cargos).</p>
+                        <p><strong>3. Seguidores indiferenciados:</strong> Maioria que obedece passivamente, pagando impostos e seguindo regras.</p>
+                        <p>A liderança eficaz requer identificar interesses comuns, mobilizar recursos, fortalecer a coesão do grupo e fornecer incentivos adequados aos seguidores. O custo de ser líder deve ser superado pelos benefícios obtidos.</p>
+                    </div>
+
+                    <div class="card">
+                        <h3><i class="fas fa-balance-scale"></i> Implicações para a Teoria Política e o Direito</h3>
+                        <p>O capítulo problematiza a relação entre autoridade, legitimidade e obediência, questionando a fundação voluntarista do Estado (contrato social). Os experimentos sugerem que a obediência frequentemente deriva de processos psicológicos e sociais complexos, não de um consentimento racional.</p>
+                        <p>Para o Direito, isso levanta questões sobre:</p>
+                        <p>- Os limites da obrigação de obedecer às leis (desobediência civil).</p>
+                        <p>- A responsabilidade individual em cumprir ordens manifestamente injustas.</p>
+                        <p>- O papel dos operadores do direito (juízes, promotores) como potencialmente sujeitos às mesmas pressões de autoridade e grupo.</p>
+                        <p>- A construção da legitimidade legal não apenas através da racionalidade, mas também através de processos psicológicos e sociais.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="questoes" class="tab-content">
+                <div class="questions-section">
+                    <h2>20 Questões de Múltipla Escolha</h2>
+                    
+                    <div class="progress-text">Progresso: <span id="progress">0</span> de 20 questões respondidas</div>
+                    <div class="progress-container">
+                        <div class="progress-bar" id="progress-bar" style="width: 0%"></div>
+                    </div>
+                    
+                    <div class="question" id="q1">
+                        <p>1. Qual foi o principal objetivo do experimento de Milgram?</p>
+                        <div class="options">
+                            <label><input type="radio" name="q1" value="a"> a) Estudar a aprendizagem por punição</label>
+                            <label><input type="radio" name="q1" value="b"> b) Testar a resistência a choques elétricos</label>
+                            <label><input type="radio" name="q1" value="c"> c) Medir a obediência à autoridade</label>
+                            <label><input type="radio" name="q1" value="d"> d) Analisar a dor humana</label>
+                        </div>
+                    </div>
+
+                    <div class="question" id="q2">
+                        <p>2. Qual percentual de participantes no experimento de Milgram administrou o nível máximo de choque?</p>
+                        <div class="options">
+                            <label><input type="radio" name="q2" value="a"> a) 1,2%</label>
+                            <label><input type="radio" name="q2" value="b"> b) 25%</label>
+                            <label><input type="radio" name="q2" value="c"> c) 60%</label>
+                            <label><input type="radio" name="q2" value="d"> d) 90%</label>
+                        </div>
+                    </div>
+
+                    <div class="question" id="q3">
+                        <p>3. O experimento da "Terceira Onda" foi realizado em que contexto?</p>
+                        <div class="options">
+                            <label><input type="radio" name="q3" value="a"> a) Uma prisão</label>
+                            <label><input type="radio" name="q3" value="b"> b) Um laboratório universitário</label>
+                            <label><input type="radio" name="q3" value="c"> c) Uma escola</label>
+                            <label><input type="radio" name="q3" value="d"> d) Um quartel militar</label>
+                        </div>
+                    </div>
+
+                    <div class="question" id="q4">
+                        <p>4. No experimento de Stanford, os participantes foram designados aleatoriamente para papéis de:</p>
+                        <div class="options">
+                            <label><input type="radio" name="q4" value="a"> a) Professores e alunos</label>
+                            <label><input type="radio" name="q4" value="b"> b) Médicos e pacientes</label>
+                            <label><input type="radio" name="q4" value="c"> c) Guardas e prisioneiros</label>
+                            <label><input type="radio" name="q4" value="d"> d) Líderes e seguidores</label>
+                        </div>
+                    </div>
+
+                    <div class="question" id="q5">
+                        <p>5. Segundo Rothbard, qual é o problema de longo prazo para um governo manter seu domínio?</p>
+                        <div class="options">
+                            <label><input type="radio" name="q5" value="a"> a) A questão militar</label>
+                            <label><input type="radio" name="q5" value="b"> b) A questão ideológica</label>
+                            <label><input type="radio" name="q5" value="c"> c) A questão econômica</label>
+                            <label><input type="radio" name="q5" value="d"> d) A questão diplomática</label>
+                        </div>
+                    </div>
+
+                    <div class="question" id="q6">
+                        <p>6. De acordo com Miglio, qual das seguintes NÃO é uma categoria de atores políticos?</p>
+                        <div class="options">
+                            <label><input type="radio" name="q6" value="a"> a) Líder político</label>
+                            <label><input type="radio" name="q6" value="b"> b) Ajudantes/seguidores ativos</label>
+                            <label><input type="radio" name="q6" value="c"> c) Seguidores indiferenciados</label>
+                            <label><input type="radio" name="q6" value="d"> d) Oposição organizada</label>
+                        </div>
+                    </div>
+
+                    <div class="question" id="q7">
+                        <p>7. O que Talleyrand quis dizer com "Com as baionetas pode-se fazer tudo, exceto sentar-se sobre elas"?</p>
+                        <div class="options">
+                            <label><input type="radio" name="q7" value="a"> a) Que as baionetas são desconfortáveis</label>
+                            <label><input type="radio" name="q7" value="b"> b) Que a força militar não é suficiente para governar a longo prazo</label>
+                            <label><input type="radio" name="q7" value="c"> c) Que os soldados precisam de assentos adequados</label>
+                            <label><input type="radio" name="q7" value="d"> d) Que as armas devem ser usadas com moderação</label>
+                        </div>
+                    </div>
+
+                    <div class="question" id="q8">
+                        <p>8. Qual dos seguintes é um exemplo de "proteção ativa" para seguidores ativos?</p>
+                        <div class="options">
+                            <label><input type="radio" name="q8" value="a"> a) Programas sociais para a população em geral</label>
+                            <label><input type="radio" name="q8" value="b"> b) Imunidade parlamentar para aliados políticos</label>
+                            <label><input type="radio" name="q8" value="c"> c) Redução de impostos para empresas</label>
+                            <label><input type="radio" name="q8" value="d"> d) Investimentos em infraestrutura</label>
+                        </div>
+                    </div>
+
+                    <div class="question" id="q9">
+                        <p>9. O que os experimentos sobre obediência sugerem sobre a natureza do contrato social?</p>
+                        <div class="options">
+                            <label><input type="radio" name="q9" value="a"> a) Confirmam sua validade universal</label>
+                            <label><input type="radio" name="q9" value="b"> b) Mostram que a obediência sempre deriva de consentimento racional</label>
+                            <label><input type="radio" name="q9" value="c"> c) Problematicam a noção de que a obediência deriva apenas de consentimento racional</label>
+                            <label><input type="radio" name="q9" value="d"> d) Demonstram que o contrato social é uma ficção irrelevante</label>
+                        </div>
+                    </div>
+
+                    <div class="question" id="q10">
+                        <p>10. Para Miglio, o que é essencial para um líder político?</p>
+                        <div class="options">
+                            <label><input type="radio" name="q10" value="a"> a) Ser academicamente brilhante</label>
+                            <label><input type="radio" name="q10" value="b"> b) Ter ideias fortes e polarizar a polity</label>
+                            <label><input type="radio" name="q10" value="c"> c) Ser conciliador e buscar consenso</label>
+                            <label><input type="radio" name="q10" value="d"> d) Ter vasta experiência administrativa</label>
+                        </div>
+                    </div>
+
+                    <div class="question" id="q11">
+                        <p>11. Qual fator NÃO é citado como necessário para a manutenção do domínio político?</p>
+                        <div class="options">
+                            <label><input type="radio" name="q11" value="a"> a) Força militar</label>
+                            <label><input type="radio" name="q11" value="b"> b) Apoio da maioria</label>
+                            <label><input type="radio" name="q11" value="c"> c) Ideologia legitimadora</label>
+                            <label><input type="radio" name="q11" value="d"> d) Recursos naturais abundantes</label>
+                        </div>
+                    </div>
+
+                    <div class="question" id="q12">
+                        <p>12. No experimento de Stanford, quanto tempo durou antes de ser interrompido?</p>
+                        <div class="options">
+                            <label><input type="radio" name="q12" value="a"> a) 2 dias</label>
+                            <label><input type="radio" name="q12" value="b"> b) 6 dias</label>
+                            <label><input type="radio" name="q12" value="c"> c) 2 semanas</label>
+                            <label><input type="radio" name="q12" value="d"> d) 1 mês</label>
+                        </div>
+                    </div>
+
+                    <div class="question" id="q13">
+                        <p>13. Qual conceito de Rothbard é ilustrado pela criação de interesses economicamente privilegiados?</p>
+                        <div class="options">
+                            <label><input type="radio" name="q13" value="a"> a) Ação humana</label>
+                            <label><input type="radio" name="q13" value="b"> b) Poder de mercado</label>
+                            <label><input type="radio" name="q13" value="c"> c) Casta dominante</label>
+                            <label><input type="radio" name="q13" value="d"> d) Livre iniciativa</label>
+                        </div>
+                    </div>
+
+                    <div class="question" id="q14">
+                        <p>14. O que o experimento da "Terceira Onda" demonstrou sobre a delação?</p>
+                        <div class="options">
+                            <label><input type="radio" name="q14" value="a"> a) Que é um comportamento raro</label>
+                            <label><input type="radio" name="q14" value="b"> b) Que emerge rapidamente em regimes autoritários</label>
+                            <label><input type="radio" name="q14" value="c"> c) Que só ocorre sob coerção física</label>
+                            <label><input type="radio" name="q14" value="d"> d) Que é ineficaz para manter a disciplina</label>
+                        </div>
+                    </div>
+
+                    <div class="question" id="q15">
+                        <p>15. Qual é a principal característica dos "seguidores indiferenciados" na tipologia de Miglio?</p>
+                        <div class="options">
+                            <label><input type="radio" name="q15" value="a"> a) Ativismo político</label>
+                            <label><input type="radio" name="q15" value="b"> b) Obediência passiva</label>
+                            <label><input type="radio" name="q15" value="c"> c) Resistência à autoridade</label>
+                            <label><input type="radio" name="q15" value="d"> d) Liderança comunitária</label>
+                        </div>
+                    </div>
+
+                    <div class="question" id="q16">
+                        <p>16. Qual destes elementos NÃO é citado como uma função do líder político?</p>
+                        <div class="options">
+                            <label><input type="radio" name="q16" value="a"> a) Identificar inimigos comuns</label>
+                            <label><input type="radio" name="q16" value="b"> b) Mobilizar recursos</label>
+                            <label><input type="radio" name="q16" value="c"> c) Criar coesão interna</label>
+                            <label><input type="radio" name="q16" value="d"> d) Garantir eleições livre</label>
+                        </div>
+                    </div>
+
+                    <div class="question" id="q17">
+                        <p>17. O que os experimentos revelam sobre a obediência à autoridade?</p>
+                        <div class="options">
+                            <label><input type="radio" name="q17" value="a"> a) É um fenômeno simples e individual</label>
+                            <label><input type="radio" name="q17" value="b"> b) É fraco na maioria das pessoas</label>
+                            <label><input type="radio" name="q17" value="c"> c) É um fenômeno social complexo</label>
+                            <label><input type="radio" name="q17" value="d"> d) Não existe na vida real</label>
+                        </div>
+                    </div>
+
+                    <div class="question" id="q18">
+                        <p>18. Qual foi o contexto histórico que inspirou o experimento de Milgram?</p>
+                        <div class="options">
+                            <label><input type="radio" name="q18" value="a"> a) A Guerra Fria</label>
+                            <label><input type="radio" name="q18" value="b"> b) O julgamento de Eichmann</label>
+                            <label><input type="radio" name="q18" value="c"> c) A Revolução Francesa</label>
+                            <label><input type="radio" name="q18" value="d"> d) A Segunda Guerra Mundial</label>
+                        </div>
+                    </div>
+
+                    <div class="question" id="q19">
+                        <p>19. Qual conceito jurídico é problematizado pelos experimentos de obediência?</p>
+                        <div class="options">
+                            <label><input type="radio" name="q19" value="a"> a) A prescrição penal</label>
+                            <label><input type="radio" name="q19" value="b"> b) A obrigação de obedecer leis injustas</label>
+                            <label><input type="radio" name="q19" value="c"> c) A idade penal</label>
+                            <label><input type="radio" name="q19" value="d"> d) A competência territorial</label>
+                        </div>
+                    </div>
+
+                    <div class="question" id="q20">
+                        <p>20. O que Rothbard sugere sobre o apoio necessário para um governo se manter?</p>
+                        <div class="options">
+                            <label><input type="radio" name="q20" value="a"> a) Deve ser sempre entusiástico e ativo</label>
+                            <label><input type="radio" name="q20" value="b"> b) Pode ser uma resignação passiva</label>
+                            <label><input type="radio" name="q20" value="c"> c) É desnecessário se houver força suficiente</label>
+                            <label><input type="radio" name="q20" value="d"> d) Deve vir exclusivamente das elites</label>
+                        </div>
+                    </div>
+
+                    <button id="result-btn">Ver Resultado</button>
+
+                    <div class="result-container" id="result-container">
+                        <div class="score" id="score"></div>
+                        <div id="feedback"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="cards" class="tab-content">
+                <div class="cards-section">
+                    <h2>40 Cards de Perguntas e Respostas</h2>
+                    <p class="highlight">Clique em cada card para ver a resposta</p>
+                    
+                    <div class="cards-grid">
+                        <div class="flip-card" onclick="flipCard(this)">
+                            <div class="flip-card-inner">
+                                <div class="flip-card-front">
+                                    <p>Quem conduziu o experimento sobre obediência com choques elétricos?</p>
+                                </div>
+                                <div class="flip-card-back">
+                                    <p>Stanley Milgram</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flip-card" onclick="flipCard(this)">
+                            <div class="flip-card-inner">
+                                <div class="flip-card-front">
+                                    <p>Em que ano foi realizado o experimento de Milgram?</p>
+                                </div>
+                                <div class="flip-card-back">
+                                    <p>1963</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flip-card" onclick="flipCard(this)">
+                            <div class="flip-card-inner">
+                                <div class="flip-card-front">
+                                    <p>Qual foi o percentual de participantes que administrou o nível máximo de choque no experimento de Milgram?</p>
+                                </div>
+                                <div class="flip-card-back">
+                                    <p>Cerca de 60%</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flip-card" onclick="flipCard(this)">
+                            <div class="flip-card-inner">
+                                <div class="flip-card-front">
+                                    <p>O que o experimento de Milgram pretendia estudar originalmente?</p>
+                                </div>
+                                <div class="flip-card-back">
+                                    <p>A aprendizagem por punição (era o pretexto)</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flip-card" onclick="flipCard(this)">
+                            <div class="flip-card-inner">
+                                <div class="flip-card-front">
+                                    <p>Qual evento histórico inspirou Milgram?</p>
+                                </div>
+                                <div class="flip-card-back">
+                                    <p>O julgamento do nazista Adolf Eichmann</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flip-card" onclick="flipCard(this)">
+                            <div class="flip-card-inner">
+                                <div class="flip-card-front">
+                                    <p>Onde foi realizado o experimento da "Terceira Onda"?</p>
+                                </div>
+                                <div class="flip-card-back">
+                                    <p>Em uma escola na Califórnia</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flip-card" onclick="flipCard(this)">
+                            <div class="flip-card-inner">
+                                <div class="flip-card-front">
+                                    <p>Quem conduziu o experimento da "Terceira Onda"?</p>
+                                </div>
+                                <div class="flip-card-back">
+                                    <p>O professor Ron Jones</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flip-card" onclick="flipCard(this)">
+                            <div class="flip-card-inner">
+                                <div class="flip-card-front">
+                                    <p>Qual conceito o experimento da "Terceira Onda" ilustrou?</p>
+                                </div>
+                                <div class="flip-card-back">
+                                    <p>Como regimes autoritários podem emergir rapidamente</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flip-card" onclick="flipCard(this)">
+                            <div class="flip-card-inner">
+                                <div class="flip-card-front">
+                                    <p>Que comportamento surgiu no experimento da "Terceira Onda"?</p>
+                                </div>
+                                <div class="flip-card-back">
+                                    <p>Delação entre os participantes</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flip-card" onclick="flipCard(this)">
+                            <div class="flip-card-inner">
+                                <div class="flip-card-front">
+                                    <p>Quem conduziu o experimento da prisão de Stanford?</p>
+                                </div>
+                                <div class="flip-card-back">
+                                    <p>Philip Zimbardo</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flip-card" onclick="flipCard(this)">
+                            <div class="flip-card-inner">
+                                <div class="flip-card-front">
+                                    <p>Em que ano foi realizado o experimento de Stanford?</p>
+                                </div>
+                                <div class="flip-card-back">
+                                    <p>1971</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flip-card" onclick="flipCard(this)">
+                            <div class="flip-card-inner">
+                                <div class="flip-card-front">
+                                    <p>Quanto tempo durou o experimento de Stanford antes de ser interrompido?</p>
+                                </div>
+                                <div class="flip-card-back">
+                                    <p>6 dias</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flip-card" onclick="flipCard(this)">
+                            <div class="flip-card-inner">
+                                <div class="flip-card-front">
+                                    <p>Que papéis foram atribuídos no experimento de Stanford?</p>
+                                </div>
+                                <div class="flip-card-back">
+                                    <p>Guardas e prisioneiros</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flip-card" onclick="flipCard(this)">
+                            <div class="flip-card-inner">
+                                <div class="flip-card-front">
+                                    <p>O que o experimento de Stanford demonstrou?</p>
+                                </div>
+                                <div class="flip-card-back">
+                                    <p>Como pessoas internalizam rapidamente papéis de poder e submissão</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flip-card" onclick="flipCard(this)">
+                            <div class="flip-card-inner">
+                                <div class="flip-card-front">
+                                    <p>Segundo Rothbard, qual é o problema de longo prazo para um governo?</p>
+                                </div>
+                                <div class="flip-card-back">
+                                    <p>A questão ideológica (manter o apoio)</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flip-card" onclick="flipCard(this)">
+                            <div class="flip-card-inner">
+                                <div class="flip-card-front">
+                                    <p>O que Talleyrand disse sobre governar com baionetas?</p>
+                                </div>
+                                <div class="flip-card-back">
+                                    <p>"Pode-se fazer tudo, exceto sentar-se sobre elas"</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flip-card" onclick="flipCard(this)">
+                            <div class="flip-card-inner">
+                                <div class="flip-card-front">
+                                    <p>O que significa a frase de Talleyrand?</p>
+                                </div>
+                                <div class="flip-card-back">
+                                    <p>Que a força militar não é suficiente para governar a longo prazo</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flip-card" onclick="flipCard(this)">
+                            <div class="flip-card-inner">
+                                <div class="flip-card-front">
+                                    <p>Quais são as três categorias de atores políticos segundo Miglio?</p>
+                                </div>
+                                <div class="flip-card-back">
+                                    <p>Líder político, ajudantes/seguidores ativos, seguidores indiferenciados</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flip-card" onclick="flipCard(this)">
+                            <div class="flip-card-inner">
+                                <div class="flip-card-front">
+                                    <p>O que caracteriza o "líder político" na tipologia de Miglio?</p>
+                                </div>
+                                <div class="flip-card-back">
+                                    <p>Decisão, ideias fortes, capacidade de polarizar</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flip-card" onclick="flipCard(this)">
+                            <div class="flip-card-inner">
+                                <div class="flip-card-front">
+                                    <p>O que são "ajudantes/seguidores ativos"?</p>
+                                </div>
+                                <div class="flip-card-back">
+                                    <p>Aqueles que apoiam ativamente o líder em troca de proteção específica</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flip-card" onclick="flipCard(this)">
+                            <div class="flip-card-inner">
+                                <div class="flip-card-front">
+                                    <p>O que são "seguidores indiferenciados"?</p>
+                                </div>
+                                <div class="flip-card-back">
+                                    <p>A maioria que obedece passivamente</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flip-card" onclick="flipCard(this)">
+                            <div class="flip-card-inner">
+                                <div class="flip-card-front">
+                                    <p>O que é "proteção ativa" na teoria de Miglio?</p>
+                                </div>
+                                <div class="flip-card-back">
+                                    <p>Benefícios específicos concedidos aos seguidores ativos</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flip-card" onclick="flipCard(this)">
+                            <div class="flip-card-inner">
+                                <div class="flip-card-front">
+                                    <p>Dê um exemplo de "proteção ativa".</p>
+                                </div>
+                                <div class="flip-card-back">
+                                    <p>Imunidade parlamentar, nomeação para cargos</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flip-card" onclick="flipCard(this)">
+                            <div class="flip-card-inner">
+                                <div class="flip-card-front">
+                                    <p>Qual é uma função crucial do líder político?</p>
+                                </div>
+                                <div class="flip-card-back">
+                                    <p>Identificar inimigos comuns e traçar a estratégia</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flip-card" onclick="flipCard(this)">
+                            <div class="flip-card-inner">
+                                <div class="flip-card-front">
+                                    <p>O que Rothbard diz sobre o apoio necessário ao governo?</p>
+                                </div>
+                                <div class="flip-card-back">
+                                    <p>Pode ser uma resignação passiva, não precisa ser entusiasmo ativo</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flip-card" onclick="flipCard(this)">
+                            <div class="flip-card-inner">
+                                <div class="flip-card-front">
+                                    <p>Como os líderes mantêm o apoio according to Rothbard?</p>
+                                </div>
+                                <div class="flip-card-back">
+                                    <p>Criando interesses economicamente privilegiados e uma ideologia</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flip-card" onclick="flipCard(this)">
+                            <div class="flip-card-inner">
+                                <div class="flip-card-front">
+                                    <p>Qual é o papel dos intelectuais na manutenção do domínio?</p>
+                                </div>
+                                <div class="flip-card-back">
+                                    <p>Criar e disseminar a ideologia legitimadora</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flip-card" onclick="flipCard(this)">
+                            <div class="flip-card-inner">
+                                <div class="flip-card-front">
+                                    <p>O que os experimentos sugerem sobre a obediência?</p>
+                                </div>
+                                <div class="flip-card-back">
+                                    <p>É um fenômeno social complexo, não apenas individual</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flip-card" onclick="flipCard(this)">
+                            <div class="flip-card-inner">
+                                <div class="flip-card-front">
+                                    <p>Que questão jurídica os experimentos levantam?</p>
+                                </div>
+                                <div class="flip-card-back">
+                                    <p>Os limites da obrigação de obedecer leis và ordens</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flip-card" onclick="flipCard(this)">
+                            <div class="flip-card-inner">
+                                <div class="flip-card-front">
+                                    <p>Como os experimentos problematizam o contrato social?</p>
+                                </div>
+                                <div class="flip-card-back">
+                                    <p>Mostram que a obediência nem sempre deriva de consentimento racional</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flip-card" onclick="flipCard(this)">
+                            <div class="flip-card-inner">
+                                <div class="flip-card-front">
+                                    <p>Qual conceito de liderança é evidenciado nos experimentos?</p>
+                                </div>
+                                <div class="flip-card-back">
+                                    <p>Liderança como processo de influência social complexa</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flip-card" onclick="flipCard(this)">
+                            <div class="flip-card-inner">
+                                <div class="flip-card-front">
+                                    <p>O que é necessário para alguém se tornar líder according to o capítulo?</p>
+                                </div>
+                                <div class="flip-card-back">
+                                    <p>Benefícios da liderança devem superar os custos</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flip-card" onclick="flipCard(this)">
+                            <div class="flip-card-inner">
+                                <div class="flip-card-front">
+                                    <p>Qual fator facilita a emergência de lideranças autoritárias?</p>
+                                </div>
+                                <div class="flip-card-back">
+                                    <p>Crises e sentimentos de ameaça</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flip-card" onclick="flipCard(this)">
+                            <div class="flip-card-inner">
+                                <div class="flip-card-front">
+                                    <p>O que os seguidores ativos recebem em troca de seu apoio?</p>
+                                </div>
+                                <div class="flip-card-back">
+                                    <p>Proteção específica e benefícios materiais</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flip-card" onclick="flipCard(this)">
+                            <div class="flip-card-inner">
+                                <div class="flip-card-front">
+                                    <p>O que os seguidores indiferenciados fornecem ao líder?</p>
+                                </div>
+                                <div class="flip-card-back">
+                                    <p>Obediência passiva e base de apoio quantitativa</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flip-card" onclick="flipCard(this)">
+                            <div class="flip-card-inner">
+                                <div class="flip-card-front">
+                                    <p>Como a obediência se relaciona com a legitimidade?</p>
+                                </div>
+                                <div class="flip-card-back">
+                                    <p>A obediência pode ocorrer mesmo na ausência de legitimidade percebida</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flip-card" onclick="flipCard(this)">
+                            <div class="flip-card-inner">
+                                <div class="flip-card-front">
+                                    <p>Qual a implicação dos experimentos para o direito penal?</p>
+                                </div>
+                                <div class="flip-card-back">
+                                    <p>Questiona a defesa "eu apenas seguia ordens"</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flip-card" onclick="flipCard(this)">
+                            <div class="flip-card-inner">
+                                <div class="flip-card-front">
+                                    <p>O que os experimentos revelam sobre a natureza humana?</p>
+                                </div>
+                                <div class="flip-card-back">
+                                    <p>A capacidade para both obediência e resistência à autoridade</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flip-card" onclick="flipCard(this)">
+                            <div class="flip-card-inner">
+                                <div class="flip-card-front">
+                                    <p>Como os conceitos do capítulo se relacionam com o estado de direito?</p>
+                                </div>
+                                <div class="flip-card-back">
+                                    <p>Destacam a importância de limites ao poder e proteções contra abusos</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="resenha" class="tab-content">
+                <div class="review-section">
+                    <h2>Resenha Crítica do Capítulo 7</h2>
+                    
+                    <div class="review-card">
+                        <h3><i class="fas fa-star"></i> Análise da Obediência à Autoridade</h3>
+                        <p>O capítulo "Comando e Obediência" de Adriano Gianturco oferece uma análise profunda e perturbadora dos mecanismos psicológicos e sociais que fundamentam a submissão à autoridade. A exploração dos três experimentos clássicos (Milgram, Terceira Onda e Stanford) não apenas ilustra a universalidade do fenômeno da obediência, mas também expõe as fragilidades do contrato social como fundamento exclusivo da legitimidade estatal.</p>
+                        
+                        <p>Gianturco demonstra com clareza como os experimentos revelam que a obediência não deriva primariamente de um cálculo racional de interesses, mas de <span class="highlight">processos psicológicos profundos e dinâmicas grupais complexas</span>. Esta constatação tem implicações profundas para a teoria política, uma vez que desafia a visão tradicional do Estado como resultado de um contrato social voluntário.</p>
+                    </div>
+
+                    <div class="review-card">
+                        <h3><i class="fas fa-balance-scale-right"></i> Contribuições de Rothbard e Miglio</h3>
+                        <p>As contribuições de Rothbard e Miglio complementam eficazmente a análise experimental. Rothbard destaca astutamente que, além da força bruta, o poder político necessita de <span class="highlight">apoio majoritário, ainda que passivo</span>, e da criação de uma casta privilegiada com interesses materiais no regime. Esta perspectiva ajuda a explicar por que tantos regimes autoritários conseguem se manter por longos períodos, mesmo com oposição significativa.</p>
+                        
+                        <p>Já a tipologia de Miglio oferece uma análise realista dos atores políticos, desmistificando a ideia de que o poder emana apenas do consentimento racional dos governados. Sua categorização em líder político, ajudantes/seguidores ativos e seguidores indiferenciados fornece uma <span class="highlight">estrutura analítica útil</span> para compreender as diferentes formas de participação e submissão nos sistemas políticos.</p>
+                    </div>
+
+                    <div class="review-card">
+                        <h3><i class="fas fa-exclamation-circle"></i> Limitações e Críticas</h3>
+                        <p>Embora o capítulo seja abrangente, algumas limitações merecem destaque. Em primeiro lugar, há uma <span class="highlight">ênfase excessiva nos aspectos negativos da obediência</span>, sem explorar suficientemente como mecanismos similares de respeito à autoridade podem ser necessários para a cooperação social e a manutenção de instituições democráticas.</p>
+                        
+                        <p>Além disso, a análise poderia ter abordado mais profundamente como fatores culturais e históricos influenciam os padrões de obediência em diferentes sociedades. Os experimentos citados foram realizados em contextos ocidentais específicos (EUA), e questiona-se até que ponto seus resultados podem ser generalizados para outras culturas.</p>
+                        
+                        <p>Por fim, o capítulo poderia ter explorado mais as implicações positivas desses estudos - como o entendimento desses mecanismos pode nos ajudar a construir sociedades mais resistentes a autoritarismos e mais capazes de promover autonomia individual.</p>
+                    </div>
+
+                    <div class="review-card">
+                        <h3><i class="fas fa-gavel"></i> Implicações para o Direito e a Democracia</h3>
+                        <p>As implicações para o Direito são particularmente relevantes. Se a obediência não é primariamente racional, mas psicológica, então a legitimidade legal não pode ser construída apenas através de procedimentos formais. É necessário incorporar <span class="highlight">limites substanciais ao poder e mecanismos robustos de accountability</span> para proteger contra abusos de autoridade.</p>
+                        
+                        <p>Os experimentos também problematizam profundamente a defesa "eu apenas cumpria ordens" em contextos jurídicos. Se pessoas comuns são capazes de infligir sofrimento extremo sob comando de autoridade, então o Direito precisa desenvolver mecanismos mais sofisticados para atribuir responsabilidade individual em contextos de comando hierárquico.</p>
+                        
+                        <p>Para as democracias contemporâneas, o capítulo serve como alerta sobre a fragilidade das instituições democráticas e a facilidade com que comportamentos autoritários podem emergir mesmo em contextos aparentemente estáveis.</p>
+                    </div>
+
+                    <div class="conclusion">
+                        <h3><i class="fas fa-check-circle"></i> Conclusão</h3>
+                        <p>Em suma, "Comando e Obediência" é uma contribuição valiosa para a compreensão dos fundamentos psicológicos do poder político. Gianturco desafia visões idealizadas da política e do direito, lembrando-nos que a obediência é um fenômeno complexo que pode tanto sustentar quanto corroer a liberdade e a justiça.</p>
+                        
+                        <p>O capítulo nos convida a reflexão sobre como construir arranjos institucionais que aproveitem os aspectos necessários da autoridade para a organização social, enquanto criam barreiras efetivas contra a degeneração autoritária. Esta é talvez uma das questões mais prementes para as democracias contemporâneas em tempos de crescentes polarizações e desafios aos sistemas tradicionais de governo.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>Resumo baseado na obra "A Ciência da Política" de Adriano Gianturco</p>
+            <p>Desenvolvido para fins educacionais</p>
+        </div>
+    </footer>
+
+    <script>
+        // Função para alternar entre as abas
+        function openTab(tabName) {
+            var i, tabContent, tabButtons;
+            
+            tabContent = document.getElementsByClassName("tab-content");
+            for (i = 0; i < tabContent.length; i++) {
+                tabContent[i].classList.remove("active");
+            }
+            
+            tabButtons = document.getElementsByClassName("tab-btn");
+            for (i = 0; i < tabButtons.length; i++) {
+                tabButtons[i].classList.remove("active");
+            }
+            
+            document.getElementById(tabName).classList.add("active");
+            event.currentTarget.classList.add("active");
+            
+            // Salvar a aba atual no localStorage
+            localStorage.setItem('lastTab', tabName);
+        }
+
+        // Função para virar os cards
+        function flipCard(card) {
+            card.classList.toggle('flipped');
+        }
+
+        // Respostas corretas
+        const correctAnswers = {
+            q1: "c",
+            q2: "c",
+            q3: "c",
+            q4: "c",
+            q5: "b",
+            q6: "d",
+            q7: "b",
+            q8: "b",
+            q9: "c",
+            q10: "b",
+            q11: "d",
+            q12: "b",
+            q13: "c",
+            q14: "b",
+            q15: "b",
+            q16: "d",
+            q17: "c",
+            q18: "b",
+            q19: "b",
+            q20: "b"
+        };
+
+        // Comentários para questões erradas
+        const questionComments = {
+            q1: "O experimento de Milgram foi projetado para medir a obediência à autoridade, não a aprendizagem por punição (que era o pretexto).",
+            q2: "Cerca de 60% dos participantes administraram o que acreditavam ser choques elétricos fatais quando instruídos por uma figura de autoridade.",
+            q3: "O experimento da 'Terceira Onda' foi realizado em uma escola na Califórnia pelo professor Ron Jones.",
+            q4: "No experimento de Stanford, os participantes foram designados aleatoriamente para papéis de guardas e prisioneiros.",
+            q5: "Rothbard argumenta que a questão ideológica (manter o apoio da maioria) é o problema de longo prazo para um governo manter seu domínio.",
+            q6: "Miglio não inclui 'oposição organizada' em suas categorias de atores políticos. Suas categorias são: líder político, ajudantes/seguidores ativos e seguidores indiferenciados.",
+            q7: "Talleyrand quis dizer que a força militar (baionetas) não é suficiente para governar a longo prazo - é preciso apoio e legitimidade.",
+            q8: "A 'proteção ativa' refere-se a benefícios específicos para seguidores ativos, como imunidade parlamentar para aliados políticos.",
+            q9: "Os experimentos problematicam a noção de que a obediência deriva apenas de consentimento racional, mostrando que fatores psicológicos e sociais são cruciais.",
+            q10: "Para Miglio, um líder político deve ter ideias fortes e polarizar a polity, definindo claramente amigos e inimigos.",
+            q11: "Recursos naturais abundantes não são citados como necessário para a manutenção do domínio político. Os fatores citados são força militar, apoio da maioria e ideologia legitimadora.",
+            q12: "O experimento de Stanford foi interrompido após apenas 6 dias devido à escalada rápida de abusos de autoridade.",
+            q13: "O conceito de 'casta dominante' de Rothbard é ilustrado pela criação de interesses economicamente privilegiados que sustentam o regime.",
+            q14: "O experimento da 'Terceira Onda' demonstrou que a delação emerge rapidamente em regimes autoritários, mesmo entre colegas.",
+            q15: "A principal característica dos 'seguidores indiferenciados' é a obediência passiva - eles seguem regras sem questionar ativamente.",
+            q16: "Garantir eleições livres não é citado como função do líder político na análise de Miglio. As funções incluem identificar inimigos, mobilizar recursos e criar coesão.",
+            q17: "Os experimentos revelam que a obediência à autoridade é um fenômeno social complexo, influenciado por dinâmicas de grupo e estrutura de autoridade.",
+            q18: "O experimento de Milgram foi inspirado pelo julgamento de Eichmann, que levantou questões sobre obediência a ordens durante o Holocausto.",
+            q19: "Os experimentos problematizam a obrigação de obedecer leis injustas, questionando até que ponto a obediência é moralmente justificável.",
+            q20: "Rothbard sugere que o apoio necessário para um governo se manter pode ser uma resignação passiva, não necessariamente entusiasmo ativo."
+        };
+
+        // Verificar se todas as questões foram respondidas
+        function checkAllAnswered() {
+            const allQuestions = document.querySelectorAll('.question');
+            let answeredCount = 0;
+            
+            allQuestions.forEach(question => {
+                const options = question.querySelectorAll('input[type="radio"]');
+                let answered = false;
+                
+                options.forEach(option => {
+                    if (option.checked) {
+                        answered = true;
+                    }
+                });
+                
+                if (answered) {
+                    answeredCount++;
+                }
+            });
+            
+            // Atualizar barra de progresso
+            const progressBar = document.getElementById('progress-bar');
+            const progressText = document.getElementById('progress');
+            const progressPercentage = (answeredCount / allQuestions.length) * 100;
+            
+            progressBar.style.width = `${progressPercentage}%`;
+            progressText.textContent = `${answeredCount} de ${allQuestions.length}`;
+            
+            return answeredCount === allQuestions.length;
+        }
+
+        // Atualizar a visibilidade do botão de resultado
+        function updateResultButton() {
+            const resultBtn = document.getElementById('result-btn');
+            if (checkAllAnswered()) {
+                resultBtn.style.display = 'block';
+            } else {
+                resultBtn.style.display = 'none';
+            }
+        }
+
+        // Adicionar event listeners para as opções de resposta
+        document.querySelectorAll('input[type="radio"]').forEach(radio => {
+            radio.addEventListener('change', updateResultButton);
+        });
+
+        // Calcular e exibir o resultado
+        document.getElementById('result-btn').addEventListener('click', function() {
+            const resultContainer = document.getElementById('result-container');
+            const scoreElement = document.getElementById('score');
+            const feedbackElement = document.getElementById('feedback');
+            
+            let correctCount = 0;
+            let totalQuestions = Object.keys(correctAnswers).length;
+            let feedbackHTML = '';
+            
+            // Verificar cada questão
+            for (let i = 1; i <= totalQuestions; i++) {
+                const questionId = 'q' + i;
+                const selectedOption = document.querySelector(`input[name="${questionId}"]:checked`);
+                
+                if (selectedOption) {
+                    const isCorrect = selectedOption.value === correctAnswers[questionId];
+                    
+                    if (isCorrect) {
+                        correctCount++;
+                        feedbackHTML += `
+                            <div class="feedback-item correct">
+                                <p><strong>Questão ${i}:</strong> Correta! ${questionComments[questionId]}</p>
+                            </div>
+                        `;
+                    } else {
+                        feedbackHTML += `
+                            <div class="feedback-item">
+                                <p><strong>Questão ${i}:</strong> Incorreta. Resposta correta: ${correctAnswers[questionId].toUpperCase()}. ${questionComments[questionId]}</p>
+                            </div>
+                        `;
+                    }
+                }
+            }
+            
+            // Calcular a porcentagem
+            const percentage = (correctCount / totalQuestions) * 100;
+            
+            // Determinar a classe de pontuação
+            let scoreClass = 'low';
+            if (percentage >= 70) scoreClass = 'good';
+            else if (percentage >= 50) scoreClass = 'medium';
+            
+            // Exibir o resultado
+            scoreElement.innerHTML = `Você acertou ${correctCount} de ${totalQuestions} questões (${percentage.toFixed(1)}%)`;
+            scoreElement.className = `score ${scoreClass}`;
+            feedbackElement.innerHTML = feedbackHTML;
+            resultContainer.style.display = 'block';
+            
+            // Rolagem suave para o resultado
+            resultContainer.scrollIntoView({ behavior: 'smooth' });
+        });
+
+        // Restaurar a última aba aberta
+        document.addEventListener('DOMContentLoaded', function() {
+            const lastTab = localStorage.getItem('lastTab');
+            if (lastTab) {
+                openTab(lastTab);
+            }
+            
+            // Inicializar a barra de progresso
+            updateResultButton();
+        });
+    </script>
+</body>
+</html>
